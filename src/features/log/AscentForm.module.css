@@ -1,0 +1,9 @@
+.actions {
+  position: sticky;
+  bottom: calc(var(--tab-bar-height) + env(safe-area-inset-bottom) + 8px);
+  display: grid;
+  gap: 8px;
+  margin-top: 24px;
+  padding-top: 8px;
+  background: var(--color-bg);
+}

@@ -8,6 +8,7 @@
   --color-text-muted: #6b7280;
   --color-accent: #d9480f;
   --color-on-accent: #ffffff;
+  --color-danger: #c92a2a;
 
   color-scheme: light dark;
   font-family:
@@ -30,6 +31,7 @@
     --color-text-muted: #9aa3ae;
     --color-accent: #ff7a3d;
     --color-on-accent: #121417;
+    --color-danger: #ff8787;
   }
 }
 
