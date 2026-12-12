@@ -9,6 +9,9 @@
   --color-accent: #d9480f;
   --color-on-accent: #ffffff;
   --color-danger: #c92a2a;
+  /* Single-series chart color; validated against the light and dark surfaces. */
+  --color-chart: #d9480f;
+  --color-chart-grid: #ececea;
 
   color-scheme: light dark;
   font-family:
@@ -32,6 +35,8 @@
     --color-accent: #ff7a3d;
     --color-on-accent: #121417;
     --color-danger: #ff8787;
+    --color-chart: #f76b2a;
+    --color-chart-grid: #2a2e35;
   }
 }
 

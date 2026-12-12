@@ -1,5 +1,5 @@
 import { useLiveQuery } from 'dexie-react-hooks';
-import { Link, useNavigate, useSearchParams } from 'react-router';
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router';
 import { db } from '../../db/db';
 import { addAscent, deleteAscent, getLastAscent, updateAscent } from '../../db/ascents';
 import { getActiveSession } from '../../db/sessions';
@@ -35,7 +35,10 @@ export function LogPage() {
     return { settings, active, last, editing };
   }, [editId]);
 
-  const goBack = () => navigate('/');
+  // Return to the list the edit was opened from (Today or History).
+  const location = useLocation();
+  const from = (location.state as { from?: string } | null)?.from ?? '/';
+  const goBack = () => navigate(from);
 
   return (
     <section>

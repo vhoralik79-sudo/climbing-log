@@ -1,6 +1,6 @@
-import { Link } from 'react-router';
-import { CLIMB_TYPE_LABELS, STYLE_LABELS, attemptsLabel, formatTime } from '../../domain/labels';
+import { STYLE_LABELS, formatTime } from '../../domain/labels';
 import type { Ascent, Place, Session } from '../../domain/types';
+import { AscentItem } from '../../ui/AscentItem';
 import ui from '../../ui/ui.module.css';
 import styles from './Today.module.css';
 
@@ -35,14 +35,7 @@ export function ActiveSession({ session, place, ascents, last, onRepeat, onEnd }
         <ol className={styles.list}>
           {[...ascents].reverse().map((a) => (
             <li key={a.id}>
-              <Link to={`/zapis?upravit=${a.id}`} className={styles.item}>
-                <span className={styles.grade}>{a.gradeLabel}</span>
-                <span>
-                  {STYLE_LABELS[a.style]} · {CLIMB_TYPE_LABELS[a.type]} ·{' '}
-                  {attemptsLabel(a.attempts)}
-                  {a.routeName && <span className={styles.muted}> · {a.routeName}</span>}
-                </span>
-              </Link>
+              <AscentItem ascent={a} from="/" />
             </li>
           ))}
         </ol>

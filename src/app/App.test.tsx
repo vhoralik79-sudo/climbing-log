@@ -22,7 +22,7 @@ describe('App layout', () => {
     const nav = screen.getByRole('navigation', { name: 'Hlavní navigace' });
 
     await userEvent.click(within(nav).getByRole('link', { name: 'Statistiky' }));
-    expect(screen.getByRole('heading', { name: 'Statistiky' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Statistiky' })).toBeInTheDocument();
 
     await userEvent.click(within(nav).getByRole('link', { name: 'Nový zápis' }));
     expect(screen.getByRole('heading', { name: 'Zápis' })).toBeInTheDocument();
